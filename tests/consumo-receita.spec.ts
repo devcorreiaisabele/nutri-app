@@ -1,18 +1,18 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-const BASE_URL = process.env.APP_URL || 'https://playwright.dev';
+const URL_BASE = 'http://localhost:8081/DetalheReceita';
 
-test.describe('Fluxo Buscar e Consumir Receita', () => {
-  test('Cenário Positivo - Localizar receita disponível e registrar consumo', async ({ page }) => {
-    await page.goto(BASE_URL);
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page.locator('body')).toBeVisible();
+test.describe('Fluxo Detalhe e Consumo de Receita', () => {
+  test('Cenário Positivo - Carregar receita do Supabase e exibir dados nutricionais', async ({ page }) => {
+    await page.goto(`${URL_BASE}?id=1`);
+
+    await expect(page.getByText('Feijoada Light')).toBeVisible({ timeout: 30000 });
+    await expect(page.getByText('28 g')).toBeVisible({ timeout: 30000 });
   });
 
-  test('Cenário Negativo - Impedir consumo quando receita não existe ou não é selecionada', async ({ page }) => {
-    await page.goto(BASE_URL);
-    await page.waitForLoadState('domcontentloaded');
-    const erroConsumo = page.locator('text=ErroRegistrarConsumoReceita');
-    await expect(erroConsumo).not.toBeVisible();
+  test('Cenário Negativo - Exibir receita fallback quando ID não existe no banco', async ({ page }) => {
+    await page.goto(`${URL_BASE}?id=9999`);
+
+    await expect(page.getByText('Strogonoff de Cogumelos com Arroz')).toBeVisible({ timeout: 30000 });
   });
 });

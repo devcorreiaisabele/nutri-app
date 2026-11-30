@@ -1,6 +1,6 @@
-import { test, APIRequestContext } from "@playwright/test";
+import { APIRequestContext, test } from "@playwright/test";
 
-const BASE_URL = "http://localhost:8080";
+const BASE_URL = "http://localhost:8081";
 
 function emailUnico(): string {
   return `teste${Date.now()}${Math.floor(Math.random() * 1000)}@email.com`;

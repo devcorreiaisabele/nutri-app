@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-const BASE_URL = process.env.APP_URL || 'https://playwright.dev';
+const BASE_URL = 'http://localhost:8081/login';
 
 test('Cenário Não Funcional - Tempo de carregamento em tela de celular', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

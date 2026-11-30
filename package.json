@@ -47,6 +47,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
+    "@tsconfig/react-native": "^3.0.10",
     "@types/node": "^26.6.5",
     "@types/react": "~19.2.4",
     "eslint": "^9.25.0",
